@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz with Timer</title>
+
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: #f8f8f8;
+  font-family: Arial, sans-serif;
+ background-color: rgb(187, 186, 186);
+}
+
+.container {
+  width: 800px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: white;
+}
+
+.timer {
+  font-size: 20px;
+  color: red;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px;
+  margin-top: 10px;
+  width: 100%;
+  cursor: pointer;
+  background-color: #465c4b;
+  border-bottom: none;
+  border-right: none;
+  color: white;
+  font-weight: bold;
+}
+
+.result-card {
+  width: 800px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  background: white;
+}
+
+.option-label {
+  display: block;
+  margin: 8px 0;
+  padding: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.option-label.correct {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.option-label.wrong {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+</style>
+</head>
+
+<body>
+
+
+<div id="main"></div>
+
+<script>
+let quiz = [
+   {
+    q: "1. What does CSS stand for?",
+    options: ["creative style sheets", "cascading style sheets", "computer style sheets", "colorful style sheets"],
+    answer: 1
+  },
+  {
+    q: "2. Which CSS property is used to change the text color of an element?",
+    options: ["text-color", "color", "font-color", "background-color"],
+    answer: 1
+  },
+  {
+    q: "3. How can you make the text bold using CSS?",
+    options: ["font-weight:Bold;", "text-style: bold;", "font-bold: true;", "weight: bold; "],
+    answer:0
+  },
+  {
+    q: "4.Which CSS position value places an element relative to its first positioned ancestor?",
+    options: ["static", "relative", "absolute", "fixed"],
+    answer: 2
+  },
+  {
+    q: "5. Which symbol is used for class selectors in CSS?",
+    options: ["#", ".", "*", "@"],
+    answer: 1
+  },
+  {
+    q: "6. Which CSS property is used to create space inside an element?",
+    options: ["margin", " padding", "border", "spacing"],
+    answer: 1
+  },
+  {
+    q: "7. Which CSS unit is relative to the font size of the element?",
+    options: ["px", "%", "em", "cm"],
+    answer: 2
+  },
+  {
+    q: "8.Which CSS property is used to change the background image?",
+    options: ["background-color", "image", "background-image", "bg-image"],
+    answer: 2
+  },
+  {
+    q: "9. Which CSS property is used to make a responsive layout?",
+    options: ["float", "position", "media queries", "z-index"],
+    answer: 2
+  },
+  {
+    q: "10. Which CSS property is used to make rounded corners?",
+    options: ["border-style", " border-radius", "corner-radius", "border-round"],
+    answer: 1
+  },
+];
+
+let index = 0;
+let score = 0;
+let timer;
+let timeLeft = 10;
+
+function loadQuestion() {
+  
+  if (index >= quiz.length) {
+    clearInterval(timer);
+    document.getElementById("main").innerHTML = `
+      <div class="result-card">
+        <h1>Quiz Completed!</h1>
+        <h2>Your Score: ${score} / ${quiz.length}</h2>
+        <button onclick="restartQuiz()">Restart Quiz</button>
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById("main").innerHTML = `
+    <div class="container">
+      <h2 id="question">${quiz[index].q}</h2>
+      <div id="options"></div>
+      <p class="timer">Time Left: <span id="time">10</span> sec</p>
+      <button onclick="submitAnswer()">Submit Answer</button>
+    </div>
+  `;
+
+  let opts = "";
+  quiz[index].options.forEach((opt, i) => {
+    opts += `<label class="option-label"><input type="radio" name="option" value="${i}"> ${opt}</label>`;
+  });
+
+  document.getElementById("options").innerHTML = opts;
+
+  resetTimer();
+}
+
+function resetTimer() {
+  clearInterval(timer);
+  timeLeft = 10;
+  document.getElementById("time").innerHTML = timeLeft;
+
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("time").innerHTML = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      showAnswer();
+    }
+  }, 1000);
+}
+
+function submitAnswer() {
+  let selected = document.querySelector("input[name='option']:checked");
+  if (!selected) {
+    alert("Please select an answer!");
+    return;
+  }
+  clearInterval(timer);
+  showAnswer();
+}
+
+function showAnswer() {
+  let labels = document.querySelectorAll(".option-label");
+  let selected = document.querySelector("input[name='option']:checked");
+
+  labels.forEach((label, i) => {
+    label.classList.remove("correct", "wrong");
+    if (i === quiz[index].answer) {
+      label.classList.add("correct"); 
+    }
+    if (selected && parseInt(selected.value) === i && i !== quiz[index].answer) {
+      label.classList.add("wrong"); 
+    }
+  });
+
+ 
+  if (selected && parseInt(selected.value) === quiz[index].answer) {
+    score++;
+  }
+
+ 
+  setTimeout(() => {
+    index++;
+    loadQuestion();
+  }, 1500);
+}
+
+function restartQuiz() {
+  clearInterval(timer);
+  index = 0;
+  score = 0;
+  loadQuestion();
+}
+
+window.onload = loadQuestion;
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

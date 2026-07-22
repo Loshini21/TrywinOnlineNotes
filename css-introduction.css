@@ -1,0 +1,533 @@
+
+:root {
+ --main-color: #04AA6D;
+ --bg-color: white;
+ --text-color: #222;
+ --sidebar-bg: #f1f1f1;
+ --topbar-bg: #282A35;
+ }
+
+ body.dark {
+ --bg-color: #1d1f27;
+ --text-color: #f4f4f4;
+--sidebar-bg: #2a2c36;
+ --topbar-bg: #111;
+ }
+ html, body {
+ height: 100%;
+ overflow: hidden; 
+ margin: 0;
+ font-family: "Segoe UI", Tahoma, sans-serif;
+ background-color: var(--bg-color);
+ color: var(--text-color);
+ transition: all 0.3s ease;
+ }
+.logo img {
+      height: 70px; 
+    }
+
+ .topnav {
+display: flex;
+ align-items: center;
+ justify-content: space-between;
+ background-color: rgb(116, 116, 139);
+ color: white;
+ padding: 10px 20px;
+ position: fixed;
+top: 0;
+ left: 0;
+ right: 0;
+ height: 60px;
+ z-index: 1000;
+ }
+
+ .nav-links a {
+ color: white;
+ text-decoration: none;
+ margin-right: 15px;
+ font-weight: 500;
+ }
+
+ .nav-links a:hover {
+ text-decoration: underline;
+ }
+ .toggle-btn {
+ background-color: var(--main-color);
+ border: none;
+ color: white;
+ padding: 6px 10px;
+ border-radius: 5px;
+ cursor: pointer;
+ }
+
+ 
+ .container {
+display: grid;
+ grid-template-columns: 220px 1fr 200px;
+ gap: 20px;
+ padding: 20px;
+ box-sizing: border-box;
+ height: calc(100vh - 60px); 
+ margin-top: 60px; 
+   width: 117%;
+      overflow-x: hidden;
+      white-space: normal;
+}
+
+
+ .sidebar {
+ background-color: var(--sidebar-bg);
+ border-radius: 8px;
+ padding: 10px;
+ overflow-y: auto;
+ transition: all 0.3s ease;
+ }
+ .sidebar.hidden {
+ transform: translateX(-250px);
+ opacity: 0;
+ position: absolute;
+ }
+
+ .sidebar h3 {
+ margin-top: 0;
+ color: var(--text-color);
+ }
+
+ .sidebar a {
+ display: block;
+ color: var(--text-color);
+ padding: 8px;
+ text-decoration: none;
+ border-radius: 5px;
+ }
+
+ .sidebar a:hover {
+ background-color: #ddd;
+ }
+
+ body.dark .sidebar a:hover {
+ background-color: #333;
+ }
+
+
+ .sidebar a.active {
+background-color: yellowgreen;
+ color: white;
+ }
+
+ 
+ .main {
+ background-color: var(--bg-color);
+ border-radius: 8px;
+ padding: 10px;
+ overflow-y: auto; 
+ scroll-behavior: smooth;
+ }
+ .main h1 {
+ font-size: 2em;
+ margin-bottom: 10px;
+ }
+
+ .main h2 {
+ color: var(--main-color);
+ margin-top: 20px;
+ }
+
+ .button {
+ background-color: var(--main-color);
+ border: none;
+ color: white;
+ padding: 8px 16px;
+  text-decoration: none;
+border-radius: 5px;
+display: inline-block;
+cursor: pointer;
+transition: background-color 0.3s;
+ }
+ .button:hover {
+ background-color: yellowgreen;
+ }
+ 
+ h4{
+ font-weight: normal;
+ }
+ #excontainer{
+ font-family: 'Source Sans Pro', sans-serif;
+ background-color: #2D3748;
+ text-align: center;
+ padding: 20px 20px 40px 20px;
+ border-radius: 15px;
+ position: relative;
+ z-index: 0;
+ color: #d5c9c9;
+ }
+ #excontainer .quate{
+ position: relative;
+ font-family: 'Source Sans Pro Topnav', sans-serif;
+ background-color: gray;
+ color: #fff;
+ border-radius: 5px;
+ width: 100%;
+ max-width: 650px;
+ padding: 8px 16px;
+ margin: auto;
+ margin-bottom: 4px;
+ font-size: 16px;
+ text-align: left;
+ cursor: pointer;
+ 
+}
+.btn{
+ background-color: #04AA6D; 
+ color: white;
+ border-radius: 10px;
+ font-weight: bold;
+ padding: 20px;
+ width: 20%;
+ font-size: large;
+ border-color: gray;
+ height: 10%;
+}
+  
+
+ 
+ .ads {
+ background-color: var(--sidebar-bg);
+ text-align: center;
+ border-radius: 8px;
+ padding: 10px;
+ overflow: hidden;
+ }
+
+ .ads p {
+font-size: 14px;
+ color: #666;
+ }
+ .logo img {
+ height: 70px; 
+ }
+ .box {
+ background-color: white; 
+ border-left: 6px solid #04AA6D; 
+ padding: 10px; 
+ margin-top: 10px;  
+ font-family: Consolas, monospace; 
+ display: inline-block; 
+ width:600px; 
+}
+ .example-box {
+  background-color: #e9ebee;
+ border-radius: 6px;
+ padding: 15px;
+ width: 80%;
+ margin: 30px auto;
+ } .graybox{
+ background-color: rgb(207, 207, 163);
+ padding: 10px;
+ 
+ }
+ h4{
+ margin-left: 50px;
+ }
+ .trybutton{
+ background-color: #04AA6D !important;
+ border-radius: 5px;
+ font-size: 17px;
+font-family: 'Source Sans Pro', sans-serif;
+ padding: 6px 18px;
+ color: #ddd;
+ border-color: green;
+ }
+ hr{
+ color: gray;
+ unicode-bidi: isolate;
+ border-top: 1px solid #d5c9c9;
+ }
+ .vedio{
+ text-align: center;
+ }
+ .nav-container {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ border-top: 1px solid #ddd;
+ padding: 20px 0;
+ }
+
+ .btn {
+ background-color: #04AA6D;
+ color: white;
+ border: none;
+ padding: 10px 20px;
+border-radius: 5px;
+ font-weight: bold;
+ cursor: pointer;
+ transition: background-color 0.3s;
+ }
+
+ .btn:hover {
+ background-color: #038e5e;
+ }
+
+ .btn:disabled {
+ background-color: #ccc;
+ cursor: not-allowed;
+ }
+ 
+
+.ads-container {
+ display: inline-flex;
+justify-content: flex-start;
+ align-items: flex-start;
+gap: 20px;
+ padding: 40px;
+width: 100%;
+ box-sizing: border-box;
+ }
+
+.ad-box {
+ width: 300px;
+ background-color: white;
+ border: 1px solid #ddd;
+ border-radius: 6px;
+ text-align: center;
+ box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+ }
+
+ .ad-header {
+ background-color: #f4f4f4;
+ color: #555;
+ font-size: 12px;
+ padding: 5px 0;
+ text-transform: uppercase;
+ }
+
+ .ad-content img {
+ width: 100%;
+ height: auto;
+ display: block;
+}
+ .footer {
+ width: 100%;
+ background-color:  #282A35;
+ color: white;
+ padding: 40px 0 20px 0;
+ text-align: center;
+ position: relative;
+ }
+
+ .footer-top {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ gap: 40px;
+ margin-bottom: 40px;
+ }
+
+ .footer-top img {
+ width: 60px;
+ vertical-align: middle;
+ }
+
+ .footer-top a {
+ color: #f1c232;
+ text-decoration: none;
+ font-weight: bold;
+ }
+
+ .footer-top a:hover {
+ text-decoration: underline;
+ }
+
+ .footer-columns {
+ display: flex;
+ justify-content: center;
+ flex-wrap: wrap;
+ gap: 80px;
+ color: #f1f1f1;
+ }
+
+ .footer-column {
+ text-align: left;
+ }
+
+ .footer-column h4 {
+ color: white;
+ margin-bottom: 15px;
+ }
+
+ .footer-column a {
+ display: block;
+ color: #ccc;
+ text-decoration: none;
+ font-size: 14px;
+ margin-bottom: 6px;
+ }
+ .footer-column a:hover {
+ color: #fff;
+ }
+
+ .footer-bottom {
+ margin-top: 40px;
+ color: #aaa;
+ font-size: 13px;
+ }
+ 
+
+.header {
+  background-color: #038a5a;
+  color: white;
+  padding: 20px;
+  
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 45px;
+}
+
+.header p {
+  font-size: 25px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 160px 1fr 160px;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+
+.left {
+  background-color: #f1f1f1;
+  padding: 10px;
+}
+
+.left h2 {
+  font-size: 18px;
+  background-color: #04AA6D;
+  color: white;
+  padding: 8px;
+  margin-top: 0;
+}
+
+.left button {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 8px;
+  border: 1px solid #ccc;
+  text-align: left;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+.left button:hover {
+  background-color: #ddd;
+}
+
+
+.m {
+  background-color: white;
+  padding: 10px;
+}
+
+.m h2 {
+  color: #04AA6D;
+}
+
+.m p {
+  font-size: 15px;
+}
+
+.m a {
+  background-color: #04AA6D;
+  color: white;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.m a:hover {
+  background-color: #038a5a;
+}
+
+
+ .right {
+    background: #f1f1f1;
+    padding: 10px;
+    border-radius: 4px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+  }
+
+.right h3 {
+  background-color: #04AA6D;
+  color: white;
+  margin-top: 0;
+  padding: 6px;
+
+}
+
+.right p {
+  font-size: 13px;
+  color: #333;
+}
+
+
+.footer {
+  
+  color: white;
+  text-align: center;
+  padding: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.adds{
+  height: 20%;
+}
+
+    .right-ad {
+  width: 190px;
+  background: white;
+  padding-top: 60px; 
+  border-left: 1px solid #ddd;
+  overflow-y: auto;
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+}
+.f{
+  background-color: rgb(172, 172, 95);
+  text-align: center;
+  padding: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.right-ad img {
+  width: 100%;
+  border-radius: 5px;
+  margin-top: 20px;
+}
+ 
+ 
+ @media (max-width: 900px) {
+ .container {
+ grid-template-columns: 1fr;
+}
+ .ads {
+display: none;
+ }
+ .sidebar {
+ position: fixed;
+ top: 60px;
+ left: 0;
+ z-index: 1000;
+ width: 220px;
+height: 100%;
+}
+ 
+ }

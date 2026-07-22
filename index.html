@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Home page</title>
+<link  rel="icon" href="trywin2.png">
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.top-nav {
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+
+.left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #04AA6D;
+  margin-right: 15px;
+}
+
+.left a,
+.right a,
+.dropdown button {
+  margin-right: 14px;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: black;
+}
+
+
+.dropdown {
+  position: relative;
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  background: white;
+  min-width: 180px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.menu a {
+  display: block;
+  padding: 10px;
+}
+
+.menu a:hover {
+  background: #f1f1f1;
+}
+
+.dropdown:hover .menu {
+  display: block;
+}
+
+
+.top-search {
+  display: flex;
+  align-items: center;
+  background: #f1f1f1;
+  border-radius: 20px;
+  padding: 5px 10px;
+}
+
+.top-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 140px;
+}
+
+.top-search span {
+  cursor: pointer;
+}
+
+
+.right {
+  display: flex;
+  align-items: center;
+}
+
+.signin {
+  background: #04AA6D;
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+
+.category-bar {
+  background: #282A35;
+  padding: 10px;
+  display: flex;
+  overflow-x: auto;
+}
+
+.category-bar a {
+  color: white;
+  text-decoration: none;
+  margin-right: 20px;
+  font-size: 14px;
+}
+
+
+.hero {
+  background: #1d1f27;
+  color: white;
+  height: calc(100vh - 100px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 60px;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #ffc107;
+  margin: 20px 0;
+}
+
+
+.search-box {
+  display: flex;
+  width: 450px;
+  max-width: 90%;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 25px 0 0 25px;
+  border: none;
+}
+
+.search-box button {
+  width: 60px;
+  background: #04AA6D;
+  border: none;
+  color: white;
+  font-size: 18px;
+  border-radius: 0 25px 25px 0;
+}
+
+.begin {
+  margin-top: 20px;
+  color: white;
+  font-weight: bold;
+}
+
+.html-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 80px;
+  background-color: rgb(211, 228, 235);
+}
+.css-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 80px;
+  background-color: rgb(223, 192, 134);
+}
+.js-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 80px;
+  background-color: rgb(36, 36, 53);
+}
+
+
+.left-content h1 {
+  font-size: 80px;
+  font-weight: bold;
+}
+
+.left-content p {
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn {
+  width: 220px;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn.green {
+  background: #04AA6D;
+  color: white;
+}
+
+.btn.yellow {
+  background: #fff4a3;
+}
+
+.btn.dark {
+  background: #282A35;
+  color: white;
+}
+
+.btn.pink {
+  background: #ffc0c7;
+}
+
+
+.code-box {
+  background: #e7e9eb;
+  width: 420px;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.code-box h3 {
+  margin-bottom: 10px;
+}
+
+pre {
+  background: white;
+  padding: 15px;
+  border-left: 4px solid #04AA6D;
+  overflow-x: auto;
+  font-size: 14px;
+}
+
+.try-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: #04AA6D;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.logo img {
+      height: 40px; 
+    }
+
+    .modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  width: 350px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.modal-content h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.modal-content button {
+  width: 100%;
+  padding: 10px;
+  background: #04AA6D;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 22px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="top-nav">
+
+  <div class="left">
+    <div class="logo">
+      <a href="#">
+        <img src="trywin2.png" alt="Website Logo">
+      </a>
+    </div>
+
+    <div class="dropdown">
+      <button>Tutorials ▾</button>
+      <div class="menu">
+        <a href="#">HTML</a>
+        <a href="#">CSS</a>
+        <a href="#">JavaScript</a>
+        <a href="#">Python</a>
+        <a href="#">Java</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button>References ▾</button>
+      <div class="menu">
+        <a href="#">HTML Reference</a>
+        <a href="#">CSS Reference</a>
+        <a href="#">JS Reference</a>
+        <a href="#">Python Reference</a>
+      </div>
+    </div>
+<div class="dropdown">
+    <a href="#">Exercises ▾</a>
+    <div class="menu">
+        <a href="#">HTML Exercises</a>
+        <a href="#">CSS Exercises</a>
+        <a href="#">JS Exercises</a>
+        <a href="#">Python Exercises</a>
+      </div>
+      </div>
+      <div class="dropdown">
+    <a href="#">Certificates ▾</a>
+    <div class="menu">
+        <a href="#">HTML Certificate</a>
+        <a href="#">CSS Certificate</a>
+        <a href="#">JS Certificate</a>
+        <a href="#">Python Certificate</a>
+      </div>
+      </div>
+
+    
+    
+  </div>
+
+  <div class="right">
+    <a href="#">Spaces</a>
+    <a href="#">Teachers</a>
+    <a href="#">Upgrade</a>
+    <a href="#">Get Certified</a>
+    <button class="signin"  onclick="openModal()">Sign In</button>
+  </div>
+
+</div>
+
+
+<div class="category-bar">
+  <a href="homee.html">HTML</a>
+  <a href="css-index.html">CSS</a>
+  <a href="js-index.html">JAVASCRIPT</a>
+  <a href="sql.html">SQL</a>
+  <a href="python-index.html">PYTHON</a>
+  <a href="java-intro.html">JAVA</a>
+  <a href="php-intro.html">PHP</a>
+  <a href="bootstrap-index.html">BOOTSTRAP</a>
+  <a href="react-intro.html">REACT</a>
+  
+</div>
+
+
+<section class="hero">
+  <h1>Learn to Code</h1>
+  <p>With the world's largest web developer site.</p>
+
+  
+    <div class="search-box">
+  <input 
+    type="text" 
+    id="searchInput"
+    placeholder="Search our tutorials, e.g. HTML"
+    onkeypress="if(event.key==='Enter'){searchPage()}"
+  >
+  <button onclick="searchPage()">🔍</button>
+</div>
+
+  <a href="#" class="begin">Not Sure Where To Begin?</a>
+</section>
+
+
+
+<section class="html-section">
+
+  
+  <div class="left-content">
+    <h1>HTML</h1>
+    <p>The language for building web pages</p>
+
+    <div class="buttons">
+      <button class="btn green">Learn HTML</button>
+      <button class="btn yellow">Video Tutorial</button>
+      <button class="btn dark">HTML Reference</button>
+      <button class="btn pink">Get Certified</button>
+    </div>
+  </div>
+
+  <div class="code-box">
+    <h3>HTML Example:</h3>
+
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;HTML Tutorial&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;This is a heading&lt;/h1&gt;
+  &lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+    <button class="try-btn">Try it Yourself</button>
+  </div>
+
+</section>
+
+
+<section class="css-section">
+
+  
+  <div class="left-content">
+    <h1>CSS</h1>
+    <p>The language for building web pages</p>
+
+    <div class="buttons">
+      <button class="btn green">Learn CSS</button>
+      
+      <button class="btn dark">CSS Reference</button>
+      <button class="btn pink">Get Certified</button>
+    </div>
+  </div>
+
+  
+  <div class="code-box">
+    <h3>HTML Example:</h3>
+
+<pre>
+body {
+  background-color: lightblue;
+}
+
+h1 {
+  color: white;
+  text-align: center;
+}
+
+p {
+  font-family: verdana;
+}
+</pre>
+
+    <button class="try-btn">Try it Yourself</button>
+  </div>
+
+</section>
+
+<section class="js-section">
+
+
+  <div class="left-content">
+    <h1 style="color: white;">Javascript</h1>
+    <p style="color: white;">The language for building web pages</p>
+
+    <div class="buttons">
+      <button class="btn green">Learn JS</button>
+      
+      <button class="btn dark" style="background-color: white; color: black;">JS Reference</button>
+      <button class="btn pink">Get Certified</button>
+    </div>
+  </div>
+
+
+  <div class="code-box">
+    <h3>HTML Example:</h3>
+
+<pre>
+&lt;button onclick="myFunction()"&gt;Click Me! 
+&lt;/button&gt;
+
+&lt;script&gt;
+function myFunction() {
+  
+  let x = document.getElementById("demo");
+  x.style.fontSize = "25px";
+  x.style.color = "red";
+}
+
+&lt;/script&gt;
+</pre>
+
+    <button class="try-btn">Try it Yourself</button>
+  </div>
+
+</section>
+
+
+<div class="modal" id="signinModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <h2>Sign In</h2>
+
+    <input type="email" placeholder="Email" required>
+    <input type="password" placeholder="Password" required >
+
+    <button onclick="loginSuccess()">Login</button>
+  </div>
+</div>
+<script>
+
+
+
+
+function openModal() {
+  document.getElementById("signinModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("signinModal").style.display = "none";
+}
+
+function loginSuccess() {
+  alert("✅ Login Successfully");
+  closeModal(); 
+}
+
+
+
+
+function searchPage() {
+  let value = document.getElementById("searchInput").value
+    .toLowerCase()
+    .trim();
+
+  if (value === "html") {
+    window.location.href = "homee.html";
+  } 
+
+  else  if (value === "html") {
+    window.location.href = "homee.html";
+  }
+  else  if (value === "css") {
+    window.location.href = "css-introduction.html";
+  }
+  else  if (value === "js") {
+    window.location.href = "js-index.html";
+  }
+  else  if (value === "sql") {
+    window.location.href = "sql-introduction.html";
+  }
+  else  if (value === "python") {
+    window.location.href = "python-intro.html";
+  }
+  else  if (value === "java") {
+    window.location.href = "java-intro.html";
+  }
+  else  if (value === "php") {
+    window.location.href = "php-intro.html";
+  }
+   else  if (value === "bootstrap") {
+    window.location.href = "bootstrap-index.html";
+  }
+   else  if (value === "react") {
+    window.location.href = "react-intro.html";
+  }
+   else  if (value === "quiz") {
+    window.location.href = "quiz.html";
+  }
+  else {
+    alert("❌ Section not found");
+  }
+}
+
+
+
+
+</script>
+
+</body>
+</html>

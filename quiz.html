@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: rgb(233, 198, 204);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .quiz-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 40px;
+            width: 60%;
+            margin: auto;
+            margin-top: 40px;
+        }
+
+        .quiz-card {
+            text-align: center;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .quiz-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .quiz-card button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+<h1>Quizzes</h1>
+
+<div class="quiz-container">
+
+    <div class="quiz-card">
+        <img src="html.jfif" />
+        <button onclick="goToHtmlQuiz()">HTML</button>
+    </div>
+
+    <div class="quiz-card">
+        <img src="css.jfif" />
+        <button onclick="goToCssQuiz()">CSS</button>
+    </div>
+
+    <div class="quiz-card">
+        <img src="js.png" />
+        <button onclick="goToJsQuiz()">JAVASCRIPT</button>
+    </div>
+
+    <div class="quiz-card">
+        <img src="sql.jfif" />
+        <button onclick="goToSqlQuiz()">SQL</button>
+    </div>
+
+    <div class="quiz-card">
+        <img src="python.jfif" />
+        <button onclick="goToPythonQuiz()">PYTHON</button>
+    </div>
+
+    <div class="quiz-card">
+        <img src="java.jfif" />
+        <button onclick="goToJavaQuiz()">JAVA</button>
+    </div>
+
+    <div class="quiz-card">
+        <img src="php.png" />
+        <button onclick="goToPhpQuiz()">PHP</button>
+    </div>
+
+    <div class="quiz-card">
+        <img src="bootstrap.jfif" />
+        <button onclick="goToBootstrapQuiz()">BOOTSTRAP</button>
+    </div>
+
+    <div class="quiz-card">
+        <img src="react.png" />
+        <button onclick="goToReactQuiz()">REACT</button>
+    </div>
+
+</div>
+<script src="quiz.js"></script>
+
+
+</body>
+</html>

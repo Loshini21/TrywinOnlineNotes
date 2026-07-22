@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz with Timer</title>
+
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: #f8f8f8;
+  font-family: Arial, sans-serif;
+ background-color: rgb(187, 186, 186);
+}
+
+.container {
+  width: 800px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: white;
+}
+
+.timer {
+  font-size: 20px;
+  color: red;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px;
+  margin-top: 10px;
+  width: 100%;
+  cursor: pointer;
+  background-color: #465c4b;
+  border-bottom: none;
+  border-right: none;
+  color: white;
+  font-weight: bold;
+}
+
+.result-card {
+  width: 800px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  background: white;
+}
+
+.option-label {
+  display: block;
+  margin: 8px 0;
+  padding: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.option-label.correct {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.option-label.wrong {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+</style>
+</head>
+
+<body>
+
+
+<div id="main"></div>
+
+<script>
+let quiz = [
+   {
+    q: "1. What is HTML?",
+    options: ["Programming Language", "Markup Language", "Database", "Browser"],
+    answer: 1
+  },
+  {
+    q: "2. What does HTML stand for?",
+    options: ["Hypertext Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language", "High-level Text Manipulation Language"],
+    answer: 0
+  },
+  {
+    q: "3. Correct HTML tag for line break?",
+    options: ["&lt;lb&gt;", "&lt;br&gt;", "&lt;break&gt;", "&lt;newline&gt;"],
+    answer: 1
+  },
+  {
+    q: "4. Which HTML tag is used to display the largest heading?",
+    options: ["&lt;h6&gt;", "&lt;h1&gt;", "&lt;head&gt;", "&lt;heading&gt;"],
+    answer: 1
+  },
+  {
+    q: "5. Which tag is used to create a hyperlink?",
+    options: ["&lt;link&gt;", "&lt;a&gt;", "&lt;href&gt;", "&lt;url&gt;"],
+    answer: 1
+  },
+  {
+    q: "6. Which attribute is used to provide an alternative text for an image?",
+    options: ["title", " alt", "src", "description"],
+    answer: 1
+  },
+  {
+    q: "7. Which attribute is used to change the background color?",
+    options: ["bgcolor", "background", "color", "style"],
+    answer: 0
+  },
+  {
+    q: "8.Which protocols are allowed in hyperlinks?",
+    options: ["http", "https", "ftp", "All of the above"],
+    answer: 3
+  },
+  {
+    q: "9. Which of the following is not an HTML list type?",
+    options: ["Ordered list", "Unordered list", "Definition list", "Styled list"],
+    answer: 3
+  },
+  {
+    q: "10. HTML is case-__",
+    options: ["sensitive", " insensitive", "dependent", "dynamic"],
+    answer: 1
+  },
+];
+
+let index = 0;
+let score = 0;
+let timer;
+let timeLeft = 10;
+
+function loadQuestion() {
+  
+  if (index >= quiz.length) {
+    clearInterval(timer);
+    document.getElementById("main").innerHTML = `
+      <div class="result-card">
+        <h1>Quiz Completed!</h1>
+        <h2>Your Score: ${score} / ${quiz.length}</h2>
+        <button onclick="restartQuiz()">Restart Quiz</button>
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById("main").innerHTML = `
+    <div class="container">
+      <h2 id="question">${quiz[index].q}</h2>
+      <div id="options"></div>
+      <p class="timer">Time Left: <span id="time">10</span> sec</p>
+      <button onclick="submitAnswer()">Submit Answer</button>
+    </div>
+  `;
+
+  let opts = "";
+  quiz[index].options.forEach((opt, i) => {
+    opts += `<label class="option-label"><input type="radio" name="option" value="${i}"> ${opt}</label>`;
+  });
+
+  document.getElementById("options").innerHTML = opts;
+
+  resetTimer();
+}
+
+function resetTimer() {
+  clearInterval(timer);
+  timeLeft = 10;
+  document.getElementById("time").innerHTML = timeLeft;
+
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("time").innerHTML = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      showAnswer();
+    }
+  }, 1000);
+}
+
+function submitAnswer() {
+  let selected = document.querySelector("input[name='option']:checked");
+  if (!selected) {
+    alert("Please select an answer!");
+    return;
+  }
+  clearInterval(timer);
+  showAnswer();
+}
+
+function showAnswer() {
+  let labels = document.querySelectorAll(".option-label");
+  let selected = document.querySelector("input[name='option']:checked");
+
+  labels.forEach((label, i) => {
+    label.classList.remove("correct", "wrong");
+    if (i === quiz[index].answer) {
+      label.classList.add("correct"); 
+    }
+    if (selected && parseInt(selected.value) === i && i !== quiz[index].answer) {
+      label.classList.add("wrong"); 
+    }
+  });
+
+ 
+  if (selected && parseInt(selected.value) === quiz[index].answer) {
+    score++;
+  }
+
+ 
+  setTimeout(() => {
+    index++;
+    loadQuestion();
+  }, 1500);
+}
+
+function restartQuiz() {
+  clearInterval(timer);
+  index = 0;
+  score = 0;
+  loadQuestion();
+}
+
+window.onload = loadQuestion;
+</script>
+
+</body>
+</html>
